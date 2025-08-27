@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List App</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0 0 20px;
+      color: #333;
+    }
+
+    .input-section {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    #taskInput {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    #addBtn {
+      padding: 10px 14px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #addBtn:hover { background: #45a049; }
+
+    ul { list-style: none; padding: 0; margin: 0; }
+
+    li {
+      background: #f9f9f9;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      color: gray;
+      background: #e6e6e6;
+    }
+
+    .task-text { flex: 1; cursor: pointer; }
+
+    .deleteBtn {
+      background: #e53935;
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-left: 12px;
+    }
+
+    .deleteBtn:hover { background: #c62828; }
+
+    .empty { text-align: center; color: #888; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>To-Do List</h2>
+    <div class="input-section">
+      <input type="text" id="taskInput" placeholder="Enter a new task..." />
+      <button id="addBtn">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+    <div id="emptyState" class="empty">No tasks yet. Add your first task!</div>
+  </div>
+
+  <script>
+    const addBtn = document.getElementById("addBtn");
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const emptyState = document.getElementById("emptyState");
+
+    function updateEmptyState() {
+      emptyState.style.display = taskList.children.length ? 'none' : 'block';
+    }
+
+    function createTaskItem(text) {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span class="task-text">${text}</span>
+        <button class="deleteBtn">Delete</button>
+      `;
+
+      li.querySelector(".task-text").addEventListener("click", () => {
+        li.classList.toggle("completed");
+      });
+
+      li.querySelector(".deleteBtn").addEventListener("click", () => {
+        li.remove();
+        updateEmptyState();
+      });
+
+      return li;
+    }
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      if (!taskText) {
+        alert("Please enter a task!");
+        return;
+      }
+      const item = createTaskItem(taskText);
+      taskList.appendChild(item);
+      taskInput.value = "";
+      taskInput.focus();
+      updateEmptyState();
+    }
+
+    addBtn.addEventListener("click", addTask);
+
+    taskInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") addTask();
+    });
+
+    updateEmptyState();
+  </script>
+</body>
+</html>
